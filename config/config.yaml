@@ -1,0 +1,64 @@
+project_name: "violence_detection_v1"
+
+# Dataset
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+
+# Clases
+classes:
+  names: ["normal", "violence", "weaponized"]
+  num_classes: 3
+  descriptions:
+    normal: "Sin actividad violenta"
+    violence: "Peleas, agresiones físicas, abusos"
+    weaponized: "Presencia de armas o amenazas con objetos peligrosos"
+
+# Pesos de clases (para desbalance)
+class_weights: [1.0, 1.0, 12.0]
+
+# Preprocesamiento de video
+video:
+  frame_count: 32
+  img_size: 224
+  fps_sampling: 8
+
+# Modelo
+model:
+  backbone: "resnet34"
+  lstm_hidden: 512
+  lstm_layers: 2
+  dropout: 0.5
+
+# Entrenamiento
+training:
+  batch_size: 4
+  num_epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  patience: 10
+  use_focal_loss: true
+  focal_loss_gamma: 2.0
+
+# Augmentation
+augmentation:
+  normal:
+    repetitions: 1
+    probability: 0.3
+  violence:
+    repetitions: 1
+    probability: 0.5
+  weaponized:
+    repetitions: 8
+    probability: 1.0
+
+# Sistema en tiempo real
+realtime:
+  max_cameras: 10
+  buffer_size: 32
+  alert_threshold: 0.85
+  save_detections: true
+  output_path: "outputs/detections"
